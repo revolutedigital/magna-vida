@@ -1,0 +1,32 @@
+﻿<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enviar fotos • Magna Vida</title><link rel="stylesheet" href="style.css">
+<main style="max-width:720px;margin:7vh auto;padding:24px">
+<img width="180" src="assets/magna-white.png" alt="Magna Vida">
+<h1>Enviar fotos</h1>
+<p>Selecione arquivos HEIC, JPEG, PNG ou WebP de até 35 MB cada. As fotos serão adicionadas à galeria local.</p>
+<form><input style="width:100%" required type="file" multiple accept=".heic,.heif,.jpg,.jpeg,.png,.webp">
+<button class="primary">Adicionar à galeria</button></form>
+<p><a style="color:var(--lime)" href="/">Abrir galeria</a></p>
+<p>Para atualizar o site hospedado, envie a pasta site atualizada pelo Git.</p>
+<ol aria-live="polite"></ol></main>
+<script>
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault()
+ const input=document.querySelector('input'),btn=document.querySelector('button')
+ input.disabled=btn.disabled=true
+ const files=Array.from(input.files)
+ for(const [i,file] of files.entries()){
+  btn.textContent='Enviando '+(i+1)+' de '+files.length
+  const li=document.createElement('li')
+  document.querySelector('ol').append(li)
+  li.textContent=file.name+' — '
+  try{
+   const r=await fetch('/upload',{method:'POST',headers:{'X-Photo':encodeURIComponent(file.name)},body:file})
+   li.textContent+=await r.text()
+  }catch{li.textContent+='Falha de conexão'}
+ }
+ input.disabled=btn.disabled=false
+ input.value=''
+ btn.textContent='Adicionar à galeria'
+}
+</script></html>

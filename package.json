@@ -1,0 +1,25 @@
+{
+  "name": "magna-vida",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node check.cjs",
+    "start": "node server.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/revolutedigital/magna-vida.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/revolutedigital/magna-vida/issues"
+  },
+  "homepage": "https://github.com/revolutedigital/magna-vida#readme",
+  "dependencies": {
+    "heic-decode": "^2.1.0",
+    "sharp": "^0.35.6"
+  },
+  "private": true
+}
