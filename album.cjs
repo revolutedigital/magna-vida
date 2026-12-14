@@ -3,7 +3,7 @@ const sharp = require('sharp'), decode = require('heic-decode')
 const dir = 'site/photos/'
 fs.mkdirSync(dir,{recursive:true})
 const password = fs.readFileSync('../Senha da galeria.txt','utf8').trim()
-if(password.length<14) throw Error('Use uma senha longa e aleatória')
+if(password.length<10) throw Error('Use uma senha longa e aleatória')
 const key = crypto.pbkdf2Sync(password,'magna-vida-v1',600000,32,'sha256')
 function seal(data){
  const iv=crypto.randomBytes(12), c=crypto.createCipheriv('aes-256-gcm',key,iv)
@@ -50,5 +50,3 @@ if(require.main===module){
  }
  Promise.all(Array.from({length:4},worker)).then(()=>console.log(photos.length))
 }
-
-
